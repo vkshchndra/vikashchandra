@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://vkshchndra.github.io/vikashchandra/sitemap.xml
