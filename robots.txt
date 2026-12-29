@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.vikashchandra.in/sitemap.xml
+Sitemap: https://vkshchndra.github.io/vikashchandra/sitemap.xml
