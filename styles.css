@@ -48,6 +48,51 @@
   --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.35);
 }
 
+/* ---------- Theme Color Options ---------- */
+[data-accent='navy'] {
+  --accent: #1e3a6e;
+  --accent-hover: #152b54;
+  --accent-soft: #e7edf8;
+}
+[data-theme='dark'][data-accent='navy'] {
+  --accent: #7ea6ea;
+  --accent-hover: #9abaf0;
+  --accent-soft: rgba(126, 166, 234, 0.16);
+}
+
+[data-accent='burgundy'] {
+  --accent: #7a2434;
+  --accent-hover: #5c1926;
+  --accent-soft: #f6e7ea;
+}
+[data-theme='dark'][data-accent='burgundy'] {
+  --accent: #e28292;
+  --accent-hover: #eca0ad;
+  --accent-soft: rgba(226, 130, 146, 0.16);
+}
+
+[data-accent='forest'] {
+  --accent: #1f5e3b;
+  --accent-hover: #16462b;
+  --accent-soft: #e6f2eb;
+}
+[data-theme='dark'][data-accent='forest'] {
+  --accent: #6bc490;
+  --accent-hover: #88d1a6;
+  --accent-soft: rgba(107, 196, 144, 0.16);
+}
+
+[data-accent='indigo'] {
+  --accent: #3c3a8a;
+  --accent-hover: #2c2b69;
+  --accent-soft: #ecebf7;
+}
+[data-theme='dark'][data-accent='indigo'] {
+  --accent: #9c9bf0;
+  --accent-hover: #b4b3f5;
+  --accent-soft: rgba(156, 155, 240, 0.16);
+}
+
 *,
 *::before,
 *::after {
@@ -172,10 +217,11 @@ code {
 }
 
 .nav-link {
-  padding: 6px 11px;
+  padding: 6px 10px;
   border-radius: 6px;
   font-size: 13.5px;
   font-weight: 500;
+  white-space: nowrap;
   color: var(--muted);
   transition: color 0.15s ease, background-color 0.15s ease;
 }
@@ -201,6 +247,8 @@ code {
   align-items: center;
   gap: 6px;
   padding: 6px 12px;
+  white-space: nowrap;
+  flex-shrink: 0;
   border: 1px solid var(--border-strong);
   border-radius: 7px;
   font-size: 13px;
@@ -236,6 +284,69 @@ code {
 .menu-toggle:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
+}
+
+/* ---------- Accent Color Picker ---------- */
+.accent-picker {
+  position: relative;
+}
+
+.accent-dot-current {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--surface);
+  box-shadow: 0 0 0 1px var(--border-strong);
+}
+
+.accent-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  box-shadow: var(--shadow-md);
+  z-index: 200;
+  min-width: 168px;
+}
+.accent-menu[hidden] {
+  display: none;
+}
+
+.accent-menu-title {
+  display: block;
+  font-family: var(--mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.accent-swatches {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.swatch-btn {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid var(--surface);
+  background: var(--swatch);
+  box-shadow: 0 0 0 1px var(--border-strong);
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.swatch-btn:hover {
+  transform: scale(1.12);
+}
+.swatch-btn.active {
+  box-shadow: 0 0 0 2px var(--text);
 }
 
 .icon-sun {
@@ -290,21 +401,22 @@ code {
 }
 
 .avatar-ring {
-  width: 96px;
-  height: 96px;
-  border-radius: 50%;
+  width: 100%;
+  height: 205px;
+  border-radius: 16px;
   padding: 3px;
   border: 2px solid var(--accent-soft);
   background: linear-gradient(145deg, var(--accent-soft), var(--border));
-  margin-bottom: 12px;
+  margin-bottom: 14px;
+  overflow: hidden;
 }
 
 .avatar-img {
   width: 100%;
   height: 100%;
-  border-radius: 50%;
+  border-radius: 13px;
   object-fit: cover;
-  object-position: center 20%;
+  object-position: center 16%;
 }
 
 .profile-name {
@@ -1323,6 +1435,29 @@ code {
   display: flex;
   justify-content: flex-end;
   gap: 8px;
+}
+
+.modal-text {
+  font-size: 14.2px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-bottom: 14px;
+}
+
+.cv-email-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-family: var(--mono);
+  font-size: 12.8px;
+  color: var(--text);
+  margin-bottom: 18px;
+  word-break: break-all;
 }
 
 .toast {

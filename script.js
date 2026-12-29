@@ -65,6 +65,59 @@
     });
   }
 
+  // ---------- Accent Color Picker ----------
+  var accentToggle = document.getElementById('accentToggle');
+  var accentMenu = document.getElementById('accentMenu');
+  var swatchBtns = document.querySelectorAll('.swatch-btn');
+
+  function syncActiveSwatch() {
+    var current = html.getAttribute('data-accent') || 'teal';
+    swatchBtns.forEach(function (btn) {
+      btn.classList.toggle('active', btn.getAttribute('data-accent') === current);
+    });
+  }
+  syncActiveSwatch();
+
+  function closeAccentMenu() {
+    if (!accentMenu || !accentToggle) return;
+    accentMenu.hidden = true;
+    accentToggle.setAttribute('aria-expanded', 'false');
+  }
+
+  if (accentToggle && accentMenu) {
+    accentToggle.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var willOpen = accentMenu.hidden;
+      accentMenu.hidden = !willOpen;
+      accentToggle.setAttribute('aria-expanded', String(willOpen));
+    });
+
+    swatchBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var color = btn.getAttribute('data-accent') || 'teal';
+        html.setAttribute('data-accent', color);
+        try {
+          localStorage.setItem('vc-accent', color);
+        } catch (e) {}
+        syncActiveSwatch();
+        closeAccentMenu();
+        showToast('Theme color updated to ' + color);
+      });
+    });
+
+    document.addEventListener('click', function (e) {
+      if (!accentMenu.hidden && !accentMenu.contains(e.target) && e.target !== accentToggle) {
+        closeAccentMenu();
+      }
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !accentMenu.hidden) {
+        closeAccentMenu();
+      }
+    });
+  }
+
   // ---------- Mobile Menu ----------
   var menuToggle = document.getElementById('menuToggle');
   var siteNav = document.getElementById('siteNav');
@@ -191,9 +244,45 @@
       if (e.target === bibModal) closeModal();
     });
   }
+
+  // ---------- Request CV Modal ----------
+  var cvModal = document.getElementById('cvModal');
+  var closeCvModal = document.getElementById('closeCvModal');
+  var dismissCvBtn = document.getElementById('dismissCvBtn');
+  var copyCvEmailBtn = document.getElementById('copyCvEmailBtn');
+
+  function openCvModal() {
+    if (!cvModal) return;
+    cvModal.hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeCv() {
+    if (!cvModal) return;
+    cvModal.hidden = true;
+    document.body.style.overflow = '';
+  }
+
+  document.querySelectorAll('.js-request-cv').forEach(function (btn) {
+    btn.addEventListener('click', openCvModal);
+  });
+  if (closeCvModal) closeCvModal.addEventListener('click', closeCv);
+  if (dismissCvBtn) dismissCvBtn.addEventListener('click', closeCv);
+  if (copyCvEmailBtn) {
+    copyCvEmailBtn.addEventListener('click', function () {
+      copyText('vikashchandra1720@gmail.com', 'Email');
+    });
+  }
+  if (cvModal) {
+    cvModal.addEventListener('click', function (e) {
+      if (e.target === cvModal) closeCv();
+    });
+  }
+
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && bibModal && !bibModal.hidden) {
-      closeModal();
+    if (e.key === 'Escape') {
+      if (bibModal && !bibModal.hidden) closeModal();
+      if (cvModal && !cvModal.hidden) closeCv();
     }
   });
 

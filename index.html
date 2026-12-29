@@ -109,6 +109,10 @@
         } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
           document.documentElement.setAttribute('data-theme', 'dark');
         }
+        var savedAccent = localStorage.getItem('vc-accent');
+        if (savedAccent) {
+          document.documentElement.setAttribute('data-accent', savedAccent);
+        }
       } catch (e) {}
     })();
   </script>
@@ -139,6 +143,29 @@
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
           <span>Request CV</span>
         </button>
+        <div class="accent-picker">
+          <button
+            class="theme-toggle accent-trigger"
+            id="accentToggle"
+            type="button"
+            aria-label="Choose theme color"
+            aria-expanded="false"
+            aria-controls="accentMenu"
+            title="Theme color"
+          >
+            <span class="accent-dot-current" aria-hidden="true"></span>
+          </button>
+          <div class="accent-menu" id="accentMenu" hidden role="menu" aria-label="Theme colors">
+            <span class="accent-menu-title">Theme Color</span>
+            <div class="accent-swatches">
+              <button type="button" class="swatch-btn" data-accent="teal" title="Teal (Default)" aria-label="Teal theme" style="--swatch: #0f5c5c;"></button>
+              <button type="button" class="swatch-btn" data-accent="navy" title="Navy Blue" aria-label="Navy theme" style="--swatch: #1e3a6e;"></button>
+              <button type="button" class="swatch-btn" data-accent="burgundy" title="Burgundy" aria-label="Burgundy theme" style="--swatch: #7a2434;"></button>
+              <button type="button" class="swatch-btn" data-accent="forest" title="Forest Green" aria-label="Forest green theme" style="--swatch: #1f5e3b;"></button>
+              <button type="button" class="swatch-btn" data-accent="indigo" title="Indigo" aria-label="Indigo theme" style="--swatch: #3c3a8a;"></button>
+            </div>
+          </div>
+        </div>
         <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode" title="Toggle color theme">
           <svg class="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
           <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
@@ -155,7 +182,7 @@
     <!-- Left Sticky Profile Sidebar -->
     <aside class="sidebar" aria-label="Profile sidebar">
       <div class="avatar-ring">
-        <img src="assets/profile.jpg" alt="Portrait of Vikash Chandra" class="avatar-img" width="132" height="132" />
+        <img src="assets/profile.jpg" alt="Portrait of Vikash Chandra" class="avatar-img" width="268" height="196" />
       </div>
 
       <h1 class="profile-name">Vikash Chandra</h1>
@@ -163,7 +190,7 @@
       <p class="profile-affil">
         School of Energy Science &amp; Engineering<br />
         <strong>IIT Kharagpur</strong> · TeNSoRE Lab<br />
-        Advisors: Prof. Chirodeep Bakli &amp;<br /> Prof. Prashant Anand
+        Advisors: Prof. Chirodeep Bakli &amp;<br />Prof. Prashant Anand
       </p>
 
       <div class="profile-location">
@@ -283,11 +310,11 @@
             I am a fourth-year Ph.D. Research Scholar in the School of Energy Science and Engineering at the
             Indian Institute of Technology (IIT) Kharagpur, advised by <strong>Prof. Chirodeep Bakli</strong> in the
             <strong>TeNSoRE Lab</strong> (Thermofluidics &amp; Nanotechnology for Sustainable Energy Systems)
-            and <strong>Prof. Prashant Anand</strong> Department of Architecture and Regional Planning, IIT Kharagpur.
+            and <strong>Prof. Prashant Anand</strong>.
           </p>
           <p>
             My research combines experimental characterization with multiscale numerical modeling
-            (COMSOL Multiphysics, EnergyPlus, OpenStudio,SketchUP, TRNSYS and MATLAB) to develop sustainable heat transfer
+            (COMSOL Multiphysics, EnergyPlus, OpenStudio, and MATLAB) to develop sustainable heat transfer
             strategies—spanning structured hydrogel–copper mesh composites for passive solar PV cooling,
             phase change material (PCM) building envelopes, and tapered microchannel heat sinks for
             high-heat-flux and battery thermal management.
